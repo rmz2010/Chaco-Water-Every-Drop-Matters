@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chaco Water: Every Drop Matters</title>
+  <meta name="description" content="Proyecto escolar sobre la escasez de agua: causas, impacto global y acciones locales. Hecho por Team Water Guardians." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a36;
+      --text: #eaf1ff;
+      --muted: #b7c4e0;
+      --accent: #5da9ff;
+      --accent-2: #7ce4ff;
+      --good: #33d17a;
+      --warn: #ffcc00;
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: radial-gradient(1200px 800px at 80% -10%, #18224a, var(--bg)); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    a { color: var(--accent); }
+    header.nav {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--accent) 15%, var(--panel));
+    }
+    .container { width: min(1100px, 92vw); margin-inline: auto; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; letter-spacing: .3px; }
+    .brand svg { width: 28px; height: 28px; }
+    nav ul { list-style: none; display: flex; gap: clamp(10px, 2vw, 20px); margin: 0; padding: 0; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { color: var(--text); }
+
+    .hero { display:grid; place-items:center; padding: min(12vh, 120px) 0 min(10vh, 90px) 0; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; inset: -20% -10% auto -10%; height: 70%; background: radial-gradient(600px 300px at 30% 30%, color-mix(in oklab, var(--accent) 25%, transparent), transparent 60%); pointer-events: none; }
+    .hero h1 { font-size: clamp(2rem, 3.4vw + .8rem, 3.4rem); margin: 0 0 10px; line-height: 1.1; letter-spacing: .4px; }
+    .hero p { font-size: clamp(1rem, 1.2vw + .2rem, 1.3rem); color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+    .cta-row { display:flex; gap: 12px; flex-wrap: wrap; }
+    .btn { appearance:none; border:1px solid color-mix(in oklab, var(--accent) 40%, transparent); background: linear-gradient( to bottom right, color-mix(in oklab, var(--panel) 85%, var(--accent) 15%), var(--panel) ); color: var(--text); padding: 10px 16px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .btn:hover { transform: translateY(-1px); }
+
+    section { padding: 56px 0; }
+    .panel { background: linear-gradient( to bottom right, color-mix(in oklab, var(--panel) 92%, var(--accent) 8%), var(--panel) ); border: 1px solid color-mix(in oklab, var(--accent) 12%, var(--panel)); border-radius: 18px; padding: clamp(16px, 2.2vw, 28px); }
+    .grid { display: grid; gap: clamp(14px, 2vw, 24px); }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; } }
+
+    h2 { font-size: clamp(1.6rem, 1.6vw + 1rem, 2.2rem); margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 18px; }
+
+    .stat { display:flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: color-mix(in oklab, var(--panel) 70%, black); border: 1px dashed color-mix(in oklab, var(--accent) 25%, var(--panel)); }
+    .stat b { font-size: 1.35rem; }
+
+    .card { border:1px solid color-mix(in oklab, var(--accent) 12%, var(--panel)); border-radius: 16px; padding: 18px; background: color-mix(in oklab, var(--panel) 95%, #0b1020); }
+    .card h3 { margin-top: 0; }
+
+    .img-placeholder { width: 100%; aspect-ratio: 16/9; border-radius: 12px; border:1px dashed color-mix(in oklab, var(--accent) 20%, var(--panel)); display:grid; place-items:center; color: var(--muted); font-weight: 600; }
+
+    .badge { display:inline-block; padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 20%, var(--panel)); border:1px solid color-mix(in oklab, var(--accent) 30%, var(--panel)); color: var(--text); font-weight: 700; font-size: .8rem; letter-spacing: .2px; }
+
+    .team { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .member { background: color-mix(in oklab, var(--panel) 92%, #060b18); border:1px solid color-mix(in oklab, var(--accent) 12%, var(--panel)); border-radius: 14px; padding: 14px; }
+    .avatar { width: 100%; aspect-ratio: 1/1; border-radius: 12px; background: linear-gradient(135deg, #23346b, #15305a); display:grid; place-items:center; color: #a8c5ff; font-weight: 900; font-size: 2rem; }
+    .member b { display:block; margin: 10px 0 4px; }
+    @media (max-width: 900px) { .team { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .team { grid-template-columns: 1fr; } }
+
+    footer { padding: 36px 0 60px; color: var(--muted); }
+    .small { font-size: .92rem; }
+
+    /* Smooth anchor scroll */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Volver al inicio">
+        <!-- Simple drop logo -->
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 4C24 4 10 18 10 28c0 8 6.5 16 14 16s14-8 14-16C38 18 24 4 24 4Z" stroke="currentColor" stroke-width="3"/>
+          <circle cx="24" cy="31" r="7" fill="currentColor" opacity="0.12" />
+        </svg>
+        <span>Water Guardians · Chaco</span>
+      </a>
+      <nav aria-label="Secciones principales">
+        <ul>
+          <li><a href="#global">Global Issue</a></li>
+          <li><a href="#local">Local Perspective</a></li>
+          <li><a href="#project">Our Project</a></li>
+          <li><a href="#action">Take Action</a></li>
+          <li><a href="#team">About Us</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero container">
+    <div class="grid cols-2" style="align-items:center;">
+      <div>
+        <span class="badge">Proyecto escolar 2025 · Provincia del Chaco</span>
+        <h1>Chaco y el agua — <span style="color:var(--accent-2)">cada gota cuenta</span></h1>
+        <p data-i18n="hero.desc">En el oeste del Chaco, especialmente en <b>El Impenetrable</b>, muchas familias (Qom, Wichí y Moqoit) dependen de <i>cisternas</i>, <i>aljibes</i> o camiones cisterna para acceder a agua segura. Este sitio resume nuestra investigación y propone acciones locales para mejorar el cuidado y el acceso al agua.</p>
+        <div class="cta-row">
+          <a class="btn" href="#local">Ver foco Chaco</a>
+          <a class="btn" href="#action" style="border-color:color-mix(in oklab, var(--good) 40%, transparent)">Cómo ayudar</a>
+        </div>
+      </div>
+      <div>
+        <div class="img-placeholder">Foto/ilustración de El Impenetrable o acueducto</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL ISSUE -->
+  <section id="global" class="container">
+    <div class="panel">
+      <h2>Global Issue</h2>
+      <p class="sub">¿Qué es la escasez de agua y por qué está empeorando?</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Acceso inseguro</h3>
+          <p>
+            Alrededor de <b>2.2 mil millones</b> de personas no tienen acceso a servicios de agua potable gestionados de forma segura.
+            <!-- Recomendación: ver cifras actuales en UNICEF / WHO JMP -->
+          </p>
+          <div class="stat"><b>2.2B</b> personas afectadas</div>
+        </div>
+        <div class="card">
+          <h3>Uso del agua</h3>
+          <p>
+            Aproximadamente el <b>70%</b> del agua dulce extraída a nivel mundial se utiliza en <b>agricultura</b>, seguido de industria y uso doméstico.
+          </p>
+          <div class="stat"><b>70%</b> agricultura</div>
+        </div>
+        <div class="card">
+          <h3>Clima y estrés hídrico</h3>
+          <p>
+            El <b>cambio climático</b> altera las precipitaciones y acelera la <b>desertificación</b>, aumentando el número de regiones con <i>estrés hídrico</i> severo.
+          </p>
+          <div class="stat"><b>↑</b> regiones en estrés</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCAL PERSPECTIVE -->
+  <section id="local" class="container">
+    <div class="panel">
+      <h2>Chaco Focus</h2>
+      <p class="sub">Situación hídrica en la provincia del Chaco: obras, desafíos y comunidades.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Desafíos actuales</h3>
+          <ul>
+            <li><b>Acceso desigual</b> en parajes rurales del oeste chaqueño (El Impenetrable): dependencia de lluvia, aljibes y camiones cisterna.</li>
+            <li><b>Calidad del agua</b>: en algunas zonas se monitorea <b>arsénico</b> natural en aguas subterráneas; requieren tratamiento y control.</li>
+            <li><b>Clima</b>: variabilidad (sequías e inundaciones) complica la disponibilidad y el almacenamiento.</li>
+          </ul>
+          <div class="img-placeholder">Mapa del Chaco / Zonas críticas</div>
+        </div>
+        <div class="card">
+          <h3>Respuestas y obras</h3>
+          <ul>
+            <li><b>Acueducto El Impenetrable</b> (en servicio en tramos) para Wichí, El Sauzal y Misión Nueva Pompeya.</li>
+            <li><b>Segundo Acueducto del Interior</b> (~520 km): beneficiará a ~40 localidades y +600.000 habitantes cuando esté finalizado.</li>
+            <li><b>Cisternas comunitarias</b> y domiciliarias apoyadas por UNICEF y la provincia para captación de agua de lluvia.</li>
+          </ul>
+          <div class="stat"><b>SAMEEP</b> · Empresa provincial de agua (reclamos 0800-444-0310)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR PROJECT -->
+  <section id="project" class="container">
+    <div class="panel">
+      <h2>Our Project</h2>
+      <p class="sub">Qué hicimos como equipo (investigación, encuestas, acciones en la escuela).</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Investigación</h3>
+          <p>
+            Revisamos fuentes confiables (UNICEF, UN Water, World Bank) y comparamos cifras globales con la realidad local. Identificamos causas, consecuencias y soluciones.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Encuesta escolar</h3>
+          <p>
+            Realizamos una encuesta sobre hábitos de consumo de agua. <i>Placeholder:</i> 63% toma duchas de más de 10 min; 41% reutiliza agua para plantas.
+          </p>
+          <div class="stat"><b>n = 120</b> respuestas</div>
+        </div>
+        <div class="card">
+          <h3>Campaña</h3>
+          <p>
+            Diseñamos afiches y charlas breves para cursos más chicos. Invitamos a reducir consumo y reportar pérdidas en baños de la escuela.
+          </p>
+          <div class="stat"><b>3</b> acciones escolares</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKE ACTION -->
+  <section id="action" class="container">
+    <div class="panel">
+      <h2>Take Action</h2>
+      <p class="sub">Pasos simples que multiplican el impacto (en casa y en la escuela).</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Duchas cortas</h3>
+          <p>Reducí el tiempo a 5–7 minutos. Ahorrás ~<b>40 L</b> por ducha.</p>
+        </div>
+        <div class="card">
+          <h3>Arreglar fugas</h3>
+          <p>Una canilla que gotea puede perder <b>30 L/día</b>. Reportá pérdidas.</p>
+        </div>
+        <div class="card">
+          <h3>Reutilizar agua</h3>
+          <p>Usá agua de lavar verduras para regar plantas. Evitá manguera a chorro.</p>
+        </div>
+        <div class="card">
+          <h3>Consumo responsable</h3>
+          <p>Preferí productos con menor huella hídrica y locales cuando sea posible.</p>
+        </div>
+        <div class="card">
+          <h3>Educación</h3>
+          <p>Compartí lo aprendido en tu curso. Pequeñas charlas = gran alcance.</p>
+        </div>
+        <div class="card">
+          <h3>Participación</h3>
+          <p>Sumate a ONGs/clubes que cuidan ríos y humedales. Hacé voluntariado.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px;">
+        <b>¡Unite!</b>
+        <p class="small">Escribinos: <a href="mailto:team.water.guardians@example.com">team.water.guardians@example.com</a> · Instagram: <a href="#">@waterguardians</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="team" class="container">
+    <div class="panel">
+      <h2>About Us</h2>
+      <p class="sub">Somos Team Water Guardians — estudiantes comprometidos con el cuidado del agua.</p>
+      <div class="team">
+        <!-- Duplicar/editar miembros según su grupo -->
+        <div class="member">
+          <div class="avatar" aria-hidden="true">R</div>
+          <b>Rocco Marino</b>
+          <span class="small">Rol: Coordinación · “Small actions, big change.”</span>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true">A</div>
+          <b>Agus</b>
+          <span class="small">Rol: Investigación · Datos y fuentes</span>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true">M</div>
+          <b>Maxi</b>
+          <span class="small">Rol: Diseño · Afiches y web</span>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true">F</div>
+          <b>Fede</b>
+          <span class="small">Rol: Difusión · Charlas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources" class="container">
+    <div class="panel">
+      <h2>Sources</h2>
+      <p class="sub">Fuentes específicas sobre Chaco y acceso al agua.</p>
+      <ul class="small">
+        <li>Gobierno Argentino – Inauguración del <b>Acueducto El Impenetrable</b> (2021).</li>
+        <li>Boletín Oficial (2025) – Resolución 459/2025: <b>Segundo Acueducto del Interior</b> (512–520 km; 26–40 localidades; 417k–600k habitantes proyectados).</li>
+        <li>World Bank (2023) – <b>Wichi System</b> y captación de lluvia en el norte argentino.</li>
+        <li>UNICEF (2025) – Cisternas para comunidades Qom y Moqoit en Chaco.</li>
+        <li>UNNE (2020) – <b>Mapa del Arsénico</b> en agua de provisión pública (riesgos y monitoreo).</li>
+        <li>SAMEEP – Empresa provincial de agua y saneamiento (reclamos y avisos).</li>
+      </ul>
+      <p class="small">Reemplacen y amplíen con enlaces específicos que usaron en su trabajo escolar.</p>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div class="panel">
+      <div class="grid cols-2">
+        <div>
+          <b>Water: Every Drop Matters</b>
+          <p class="small">Hecho por Team Water Guardians · 2025 · Escuela ________</p>
+        </div>
+        <div>
+          <p class="small">Este sitio es parte de un proyecto educativo. La información puede simplificar conceptos para fines escolares. Revisá las fuentes antes de citar.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Pequeña mejora: resalta el link activo al hacer scroll
+    const sections = [...document.querySelectorAll('section[id]')];
+    const links = [...document.querySelectorAll('header nav a')];
+    const byId = id => links.find(a => a.getAttribute('href') === `#${id}`);
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach(a=>a.style.color='var(--muted)');
+          const link = byId(e.target.id);
+          if (link) link.style.color = 'var(--accent-2)';
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+    sections.forEach(s=>obs.observe(s));
+  </script>
+  <script>
+    // === Simple i18n (ES/EN) ===
+    const i18n = {
+      es: {
+        'nav.global':'Global Issue','nav.local':'Local Perspective','nav.stories':'Stories','nav.project':'Our Project','nav.action':'Take Action','nav.team':'About Us','nav.sources':'Sources',
+        'hero.badge':'Proyecto escolar 2025 · Provincia del Chaco',
+        'hero.title':'Chaco y el agua — <span style="color:var(--accent-2)">cada gota cuenta</span>',
+        'hero.desc':'En el oeste del Chaco, especialmente en <b>El Impenetrable</b>, muchas familias (Qom, Wichí y Moqoit) dependen de <i>cisternas</i>, <i>aljibes</i> o camiones cisterna para acceder a agua segura. Este sitio resume nuestra investigación y propone acciones locales para mejorar el cuidado y el acceso al agua.',
+        'local.title':'Chaco Focus','local.sub':'Situación hídrica en la provincia del Chaco: obras, desafíos y comunidades.',
+        'local.challenges':'Desafíos actuales','local.point1':'<b>Acceso desigual</b> en parajes rurales del oeste chaqueño (El Impenetrable): dependencia de lluvia, aljibes y camiones cisterna.','local.point2':'<b>Calidad del agua</b>: en algunas zonas se monitorea <b>arsénico</b> natural en aguas subterráneas; requieren tratamiento y control.','local.point3':'<b>Clima</b>: variabilidad (sequías e inundaciones) complica la disponibilidad y el almacenamiento.',
+        'local.responses':'Respuestas y obras','local.work1':'<b>Acueducto El Impenetrable</b> (en servicio en tramos) para Wichí, El Sauzal y Misión Nueva Pompeya.','local.work2':'<b>Segundo Acueducto del Interior</b> (~520 km): beneficiará a ~40 localidades y +600.000 habitantes cuando esté finalizado.','local.work3':'<b>Cisternas comunitarias</b> y domiciliarias apoyadas por UNICEF y la provincia para captación de agua de lluvia.',
+        'local.map':'Mapa interactivo','local.map_desc':'Vista general de la provincia del Chaco. Podés mover y acercar para explorar. (Reemplazá el mapa por uno con marcadores si quieren indicar escuelas/obras).',
+        'stories.title':'Historias locales','stories.sub':'Relatos breves que muestran el impacto real del acceso al agua en comunidades chaqueñas.','stories.s1_title':'La escuela y el aljibe','stories.s1_text':'Docentes de un paraje de El Impenetrable cuentan cómo almacenan agua de lluvia en aljibes y priorizan el consumo para cocinar y beber.','stories.s2_title':'Camión cisterna','stories.s2_text':'Familias esperan el camión cisterna cada 10–15 días. Cuando se retrasa, la comunidad comparte lo disponible.','stories.s3_title':'Obra que cambia rutinas','stories.s3_text':'Un nuevo tramo de acueducto reduce traslados para buscar agua. Las familias pueden dedicar más tiempo a estudio y trabajo.',
+        'action.title':'Take Action','action.sub':'Pasos simples que multiplican el impacto (en casa y en la escuela).','action.shower':'Duchas cortas','action.shower_text':'Reducí el tiempo a 5–7 minutos. Ahorrás ~<b>40 L</b> por ducha.','action.fix':'Arreglar fugas','action.fix_text':'Una canilla que gotea puede perder <b>30 L/día</b>. Reportá pérdidas.','action.reuse':'Reutilizar agua','action.reuse_text':'Usá agua de lavar verduras para regar plantas. Evitá manguera a chorro.','action.resp':'Consumo responsable','action.resp_text':'Preferí productos con menor huella hídrica y locales cuando sea posible.','action.edu':'Educación','action.edu_text':'Compartí lo aprendido en tu curso. Pequeñas charlas = gran alcance.','action.part':'Participación','action.part_text':'Sumate a ONGs/clubes que cuidan ríos y humedales. Hacé voluntariado.','action.join':'¡Unite!','action.form_title':'Proponé acciones (Formulario)','action.form_sub':'Insertamos un Google Form para que la comunidad sugiera ideas. Reemplacen FORM_ID por el ID real de su formulario.'
+      },
+      en: {
+        'nav.global':'Global Issue','nav.local':'Local Perspective','nav.stories':'Stories','nav.project':'Our Project','nav.action':'Take Action','nav.team':'About Us','nav.sources':'Sources',
+        'hero.badge':'School Project 2025 · Province of Chaco',
+        'hero.title':'Chaco & water — <span style="color:var(--accent-2)">every drop matters</span>',
+        'hero.desc':'In western Chaco, especially in <b>El Impenetrable</b>, many families (Qom, Wichí and Moqoit) rely on <i>rainwater cisterns</i> or water trucks to access safe water. This site summarizes our research and proposes local actions to improve water care and access.',
+        'local.title':'Chaco Focus','local.sub':'Water situation in Chaco: works, challenges and communities.',
+        'local.challenges':'Current challenges','local.point1':'<b>Unequal access</b> in rural areas (El Impenetrable): dependence on rainfall, cisterns and water trucks.','local.point2':'<b>Water quality</b>: in some areas, natural <b>arsenic</b> in groundwater requires treatment and monitoring.','local.point3':'<b>Climate</b>: variability (droughts & floods) complicates availability and storage.',
+        'local.responses':'Responses & works','local.work1':'<b>El Impenetrable Aqueduct</b> (sections in service) for Wichí, El Sauzal and Misión Nueva Pompeya.','local.work2':'<b>Second Interior Aqueduct</b> (~520 km): will benefit ~40 towns and 600,000+ people when completed.','local.work3':'<b>Community/household cisterns</b> supported by UNICEF & the province for rainwater harvesting.',
+        'local.map':'Interactive map','local.map_desc':'Overview of Chaco province. Replace with a map with markers if you want to indicate schools/works.',
+        'stories.title':'Local stories','stories.sub':'Short accounts showing the real impact of water access in Chaco communities.','stories.s1_title':'The school & the cistern','stories.s1_text':'Teachers in El Impenetrable store rainwater in cisterns and prioritize drinking & cooking.','stories.s2_title':'Water truck','stories.s2_text':'Families wait for the water truck every 10–15 days. When it is late, the community shares what is available.','stories.s3_title':'A work that changes routines','stories.s3_text':'A new aqueduct section reduces trips to fetch water. Families can spend more time studying and working.',
+        'action.title':'Take Action','action.sub':'Simple steps that multiply impact (at home and at school).','action.shower':'Shorter showers','action.shower_text':'Reduce time to 5–7 minutes. Save ~<b>40 L</b> per shower.','action.fix':'Fix leaks','action.fix_text':'A dripping tap can waste <b>30 L/day</b>. Report leaks.','action.reuse':'Reuse water','action.reuse_text':'Use vegetable-wash water for plants. Avoid open hoses.','action.resp':'Responsible consumption','action.resp_text':'Prefer products with lower water footprint and local when possible.','action.edu':'Education','action.edu_text':'Share what you learned at school. Small talks = big reach.','action.part':'Participation','action.part_text':'Join NGOs/clubs that care for rivers and wetlands. Volunteer.','action.join':'Join us!','action.form_title':'Propose actions (Form)','action.form_sub':'We embedded a Google Form for the community to suggest ideas. Replace FORM_ID with your real form ID.'
+      }
+    };
+
+    const setLang = (lang) => {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const html = i18n[lang][key];
+        if (html) el.innerHTML = html;
+      });
+      document.getElementById('langToggle').textContent = lang === 'es' ? 'EN' : 'ES';
+      document.documentElement.lang = lang;
+    };
+
+    (function(){
+      const btn = document.getElementById('langToggle');
+      let current = 'es';
+      btn?.addEventListener('click', () => { current = current === 'es' ? 'en' : 'es'; setLang(current); });
+    })();
+  </script>
+</body>
+</html>
